@@ -29,8 +29,8 @@ public class OrderMapRepo implements OrderRepo{
 
     @Override
     public void updateOrderStatus(String id, OrderStatus status) {
-        orders.computeIfPresent(id, (
-                _, order) -> new Order(order.id(), order.products(), status)
+        orders.computeIfPresent(id,
+                (_, order) -> order.withStatus(status)
         );
     }
 }

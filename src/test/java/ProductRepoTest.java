@@ -1,17 +1,29 @@
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ProductRepoTest {
+    ProductRepo repo;
 
-    @org.junit.jupiter.api.Test
-    void getProducts() {
+    @BeforeEach
+    void setUp() {
         //GIVEN
-        ProductRepo repo = new ProductRepo();
+        repo = new ProductRepo();
+    }
 
+    @AfterEach
+    void tearDown() {
+        repo = null;
+    }
+
+    @Test
+    void getProducts() {
         //WHEN
         List<Product> actual = repo.getProducts();
 
@@ -21,23 +33,29 @@ class ProductRepoTest {
         assertEquals(expected, actual);
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void getProductById() {
-        //GIVEN
-        ProductRepo repo = new ProductRepo();
-
         //WHEN
-        Product actual = repo.getProductById("1");
+        Optional<Product> actual = repo.getProductById("1");
 
         //THEN
         Product expected = new Product("1", "Apfel");
+        assertEquals(expected, actual.orElseThrow());
+    }
+
+    @Test
+    void getProductById_EmptyOptionalOnNonExistentProduct() {
+        //WHEN
+        Optional<Product> actual = repo.getProductById("???");
+
+        //THEN
+        Optional<Product> expected = Optional.empty();
         assertEquals(expected, actual);
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void addProduct() {
         //GIVEN
-        ProductRepo repo = new ProductRepo();
         Product newProduct = new Product("2", "Banane");
 
         //WHEN
@@ -46,18 +64,15 @@ class ProductRepoTest {
         //THEN
         Product expected = new Product("2", "Banane");
         assertEquals(expected, actual);
-        assertEquals(expected, repo.getProductById("2"));
+        assertEquals(expected, repo.getProductById("2").orElseThrow());
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void removeProduct() {
-        //GIVEN
-        ProductRepo repo = new ProductRepo();
-
         //WHEN
         repo.removeProduct("1");
 
         //THEN
-        assertNull(repo.getProductById("1"));
+        assertEquals(Optional.empty(), repo.getProductById("1"));
     }
 }

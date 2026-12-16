@@ -20,7 +20,7 @@ class ShopServiceTest {
     }
 
     @Test
-    void addOrderTest() {
+    void addOrderTest() throws ProductNotFoundException {
         //GIVEN
         List<String> productsIds = List.of("1");
 
@@ -34,19 +34,16 @@ class ShopServiceTest {
     }
 
     @Test
-    void addOrderTest_whenInvalidProductId_expectNull() {
+    void addOrderTest_whenInvalidProductId_throw() {
         //GIVEN
         List<String> productsIds = List.of("1", "2");
 
-        //WHEN
-        Order actual = shopService.addOrder(productsIds);
-
-        //THEN
-        assertNull(actual);
+        //WHEN THEN
+        assertThrows(ProductNotFoundException.class, () -> shopService.addOrder(productsIds));
     }
 
     @Test
-    void getOrderStatus() {
+    void getOrderStatus() throws ProductNotFoundException {
         //GIVEN
         List<String> productsIds = List.of("1");
         Order order = shopService.addOrder(productsIds);
@@ -56,21 +53,36 @@ class ShopServiceTest {
 
         //THEN
         OrderStatus expected = OrderStatus.PROCESSING;
-        assertEquals(expected, shopService.getOrderStatus(order.id()));
+        assertEquals(expected, actual);
     }
 
     @Test
-    void updateOrderStatus() {
+    void updateOrderStatus() throws ProductNotFoundException {
         //GIVEN
         List<String> productsIds = List.of("1");
         Order order = shopService.addOrder(productsIds);
-        shopService.updateOrderStatus(order.id(), OrderStatus.COMPLETED);
+        shopService.updateOrder(order.id(), OrderStatus.COMPLETED);
 
         //WHEN
         OrderStatus actual = shopService.getOrderStatus(order.id());
 
         //THEN
         OrderStatus expected = OrderStatus.COMPLETED;
-        assertEquals(expected, shopService.getOrderStatus(order.id()));
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void getOrdersWithStatus() throws ProductNotFoundException {
+        //GIVEN
+        List<String> productsIds = List.of("1");
+        Order order = shopService.addOrder(productsIds);
+        shopService.updateOrder(order.id(), OrderStatus.COMPLETED);
+
+        //WHEN
+        List<Order> actual = shopService.getOrdersWithStatus(OrderStatus.COMPLETED);
+
+        //THEN
+        List<Order> expected = List.of(order.withStatus(OrderStatus.COMPLETED));
+        assertEquals(expected, actual);
     }
 }

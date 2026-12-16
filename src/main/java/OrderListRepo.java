@@ -36,7 +36,7 @@ public class OrderListRepo implements OrderRepo{
         while (iter.hasNext()) {
             Order order = iter.next();
             if (order.id().equals(id)) {
-                iter.set(new Order(order.id(), order.products(), status));
+                iter.set(order.withStatus(status));
             }
         }
     }
