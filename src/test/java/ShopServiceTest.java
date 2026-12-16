@@ -2,6 +2,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -20,7 +22,7 @@ class ShopServiceTest {
     }
 
     @Test
-    void addOrderTest() throws ProductNotFoundException {
+    void addOrder() throws ProductNotFoundException {
         //GIVEN
         List<String> productsIds = List.of("1");
 
@@ -40,6 +42,19 @@ class ShopServiceTest {
 
         //WHEN THEN
         assertThrows(ProductNotFoundException.class, () -> shopService.addOrder(productsIds));
+    }
+
+    @Test
+    void addOrderTest_createdAt_closeEnough() throws ProductNotFoundException {
+        //GIVEN
+        List<String> productsIds = List.of("1");
+
+        //WHEN
+        LocalDateTime actual = shopService.addOrder(productsIds).createdAt();
+
+        //THEN
+        LocalDateTime expected = LocalDateTime.now();
+        assertTrue(ChronoUnit.SECONDS.between(expected, actual) < 10);
     }
 
     @Test

@@ -59,8 +59,8 @@ class OrderMapRepoTest {
         //THEN
         Product product1 = new Product("1", "Apfel");
         Order expected = new Order("1", List.of(product1));
-        assertEquals(expected, actual);
-        assertEquals(expected, repo.getOrderById("1"));
+        assertEquals(expected.withCreatedAt(null), actual.withCreatedAt(null));
+        assertEquals(expected.withCreatedAt(null), repo.getOrderById("1").withCreatedAt(null));
     }
 
     @Test
