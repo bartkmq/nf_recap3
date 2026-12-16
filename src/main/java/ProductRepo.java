@@ -11,7 +11,7 @@ public class ProductRepo {
     }
 
     public List<Product> getProducts() {
-        return products;
+        return new ArrayList<>(products);
     }
 
     public Optional<Product> getProductById(String id) {
