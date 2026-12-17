@@ -5,8 +5,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>de.bartkmq</groupId>
-    <artifactId>ShopService</artifactId>
+    <artifactId>nf_recap3</artifactId>
     <version>1.0</version>
+
+    <name>NF Recap 3 - Ecosystem</name>
+    <description>Recap Projekt um Java Ecosystem Kenntnisse zu prüfen</description>
+    <url>https://github.com/bartkmq/nf_recap3</url>
+
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
