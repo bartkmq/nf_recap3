@@ -15,6 +15,7 @@ class ProductRepoTest {
     void setUp() {
         //GIVEN
         repo = new ProductRepo();
+        repo.addProduct(new Product("1", "Apfel"));
     }
 
     @AfterEach

@@ -18,6 +18,8 @@ public class Main {
     }
 
     public void run(){
+        Product apfel = productRepo.addProduct(new Product("1", "Apfel"));
+        Product orange = productRepo.addProduct(new Product("2", "Orange"));
         Product birne = productRepo.addProduct(new Product("3", "Birne"));
         Product banana = productRepo.addProduct(new Product("4", "Banane"));
         String[][] productIdsForOrder = {

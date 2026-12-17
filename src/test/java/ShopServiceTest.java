@@ -5,19 +5,29 @@ import org.junit.jupiter.api.Test;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ShopServiceTest {
+    OrderRepo orderRepo = new OrderListRepo();
+    ProductRepo productRepo = new ProductRepo();
     ShopService shopService;
 
     @BeforeEach
     void setUp() {
-        shopService = new ShopService();
+        orderRepo = new OrderListRepo();
+        productRepo = new ProductRepo();
+        shopService = new ShopService(
+                productRepo, orderRepo, () -> UUID.randomUUID().toString()
+        );
+        productRepo.addProduct(new Product("1", "Apfel"));
     }
 
     @AfterEach
     void tearDown() {
+        orderRepo = null;
+        productRepo = null;
         shopService = null;
     }
 
