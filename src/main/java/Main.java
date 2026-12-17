@@ -75,7 +75,7 @@ public class Main {
             switch (transaction.op) {
                 case "addOrder" -> {
                     try {
-                        shop.addOrder(Arrays.stream(transaction.args).toList());
+                        shop.addOrder(transaction.orderId, Arrays.asList(transaction.args));
                     } catch (ProductNotFoundException e) {
                         IO.println(e.getMessage());
                     }

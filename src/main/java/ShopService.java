@@ -12,7 +12,7 @@ public class ShopService {
     private final OrderRepo orderRepo;
     private final IdService idService;
 
-    public Order addOrder(List<String> productIds) throws ProductNotFoundException {
+    public Order addOrder(String orderId, List<String> productIds) throws ProductNotFoundException {
         List<Product> products = new ArrayList<>();
         for (String productId : productIds) {
             Product productToOrder = productRepo.getProductById(productId)
@@ -20,9 +20,13 @@ public class ShopService {
             products.add(productToOrder);
         }
 
-        Order newOrder = new Order(idService.generateId(), products, LocalDateTime.now());
+        Order newOrder = new Order(orderId, products, LocalDateTime.now());
 
         return orderRepo.addOrder(newOrder);
+    }
+
+    public Order addOrder(List<String> productIds) throws ProductNotFoundException {
+        return addOrder(idService.generateId(), productIds);
     }
 
     public OrderStatus getOrderStatus(String id) {
