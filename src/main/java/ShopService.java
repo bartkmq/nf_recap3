@@ -1,11 +1,16 @@
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 
+import java.time.LocalDateTime;
+import java.util.*;
+import java.util.function.BinaryOperator;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+@RequiredArgsConstructor
 public class ShopService {
-    private final ProductRepo productRepo = new ProductRepo();
-    private final OrderRepo orderRepo = new OrderMapRepo();
+    private final ProductRepo productRepo;
+    private final OrderRepo orderRepo;
+    private final IdService idService;
 
     public Order addOrder(List<String> productIds) throws ProductNotFoundException {
         List<Product> products = new ArrayList<>();
@@ -15,7 +20,7 @@ public class ShopService {
             products.add(productToOrder);
         }
 
-        Order newOrder = new Order(UUID.randomUUID().toString(), products, LocalDateTime.now());
+        Order newOrder = new Order(idService.generateId(), products, LocalDateTime.now());
 
         return orderRepo.addOrder(newOrder);
     }
@@ -32,5 +37,16 @@ public class ShopService {
         return orderRepo.getOrders().stream()
                 .filter(o -> o.status() == status)
                 .toList();
+    }
+
+    public Map<OrderStatus, Order> getOldestOrderPerStatus() {
+        return orderRepo.getOrders().stream()
+                .collect(
+                        Collectors.toMap(
+                                Order::status,
+                                Function.identity(), // return order itself
+                                BinaryOperator.maxBy( // merge collisions by keeping oldest
+                                        Comparator.comparing(Order::createdAt))
+                        ));
     }
 }
