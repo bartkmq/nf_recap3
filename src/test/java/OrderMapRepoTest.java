@@ -24,7 +24,10 @@ class OrderMapRepoTest {
         Product product1 = new Product("1", "Apfel");
         expected.add(new Order("1", List.of(product1)));
 
-        assertEquals(expected, actual);
+        for (int i = 0; i < expected.size(); i++) {
+            assertEquals(expected.get(i).withCreatedAt(null), actual.get(i).withCreatedAt(null));
+        }
+        assertEquals(expected.size(), actual.size());
     }
 
     @Test
@@ -43,7 +46,7 @@ class OrderMapRepoTest {
         Product product1 = new Product("1", "Apfel");
         Order expected = new Order("1", List.of(product1));
 
-        assertEquals(expected, actual);
+        assertEquals(expected.withCreatedAt(null), actual.withCreatedAt(null));
     }
 
     @Test
